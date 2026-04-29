@@ -85,25 +85,23 @@ Install dependencies:
 uv sync --extra dev
 ```
 
-## Run Commands
+## Run Command
 
-Run a one-time scan of the default Downloads folder:
+Run the agent against the default Downloads folder:
 
 ```bash
-uv run file-organizer-agent scan
+uv run file-organizer-agent
 ```
 
-Start watching the default Downloads folder:
+This single command:
+
+1. Scans existing files already in Downloads.
+2. Starts watching Downloads for newly added files.
+
+Override the directory manually:
 
 ```bash
-uv run file-organizer-agent watch
-```
-
-Override the watched directory manually:
-
-```bash
-uv run file-organizer-agent scan "C:\Users\RamanujSahu\Downloads"
-uv run file-organizer-agent watch "C:\Users\RamanujSahu\Downloads"
+uv run file-organizer-agent "C:\Users\RamanujSahu\Downloads"
 ```
 
 ## Testing And Linting

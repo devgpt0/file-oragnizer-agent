@@ -12,26 +12,14 @@ from core.settings import DEFAULT_WATCH_DIRECTORY, OrganizerSettings
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="file-organizer-agent",
-        description="Rename and organize files in a folder by extension.",
+        description="Scan existing files, then watch a folder for new files to organize.",
     )
-    subparsers = parser.add_subparsers(dest="command", required=True)
-
-    scan_parser = subparsers.add_parser("scan", help="Organize existing files once.")
-    scan_parser.add_argument(
+    parser.add_argument(
         "directory",
         nargs="?",
         default=DEFAULT_WATCH_DIRECTORY,
         type=Path,
-        help=f"Directory to scan. Defaults to {DEFAULT_WATCH_DIRECTORY}.",
-    )
-
-    watch_parser = subparsers.add_parser("watch", help="Watch a directory continuously.")
-    watch_parser.add_argument(
-        "directory",
-        nargs="?",
-        default=DEFAULT_WATCH_DIRECTORY,
-        type=Path,
-        help=f"Directory to watch. Defaults to {DEFAULT_WATCH_DIRECTORY}.",
+        help=f"Directory to scan and watch. Defaults to {DEFAULT_WATCH_DIRECTORY}.",
     )
 
     return parser
@@ -47,12 +35,11 @@ def main(argv: list[str] | None = None) -> int:
 
     organizer_agent = FileOrganizerAgent(settings)
 
-    if args.command == "scan":
-        organizer_agent.run_scan()
-        return 0
-
     organizer_agent.start_watch()
-    print(f"Watching {settings.watch_directory} for new files. Press Ctrl+C to stop.")
+    print(
+        f"Scanning existing files and watching {settings.watch_directory} for new files. "
+        "Press Ctrl+C to stop."
+    )
 
     try:
         while True:
