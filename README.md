@@ -87,7 +87,7 @@ uv sync --extra dev
 
 ## Run Command
 
-Run the agent against the default Downloads folder:
+From the project root, run the agent against the default Downloads folder:
 
 ```bash
 uv run file-organizer-agent
